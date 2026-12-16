@@ -1,0 +1,36 @@
+# docker compose up --build                 -> app on http://localhost:8080
+# docker compose --profile dev up --build   -> also starts a demo MySQL (host: mysql, user: demo, pw: demo-password, db: demo)
+services:
+  backend:
+    build: ./backend
+    environment:
+      DM_APP_SECRET: ${DM_APP_SECRET:?Set DM_APP_SECRET in .env (see backend/.env.example)}
+      DM_DATABASE_URL: sqlite:////srv/data/app.db
+      DM_CORS_ORIGINS: http://localhost:8080
+      DM_LOG_JSON: "true"
+      DM_AI_PROVIDER: ${DM_AI_PROVIDER:-ollama}
+      DM_AI_MODEL: ${DM_AI_MODEL:-qwen3-vl:2b-instruct}
+      DM_AI_BASE_URL: ${DM_AI_BASE_URL:-http://host.docker.internal:11434}
+    volumes:
+      - app-data:/srv/data
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    depends_on: [backend]
+    ports: ["8080:80"]
+    restart: unless-stopped
+  mysql:
+    profiles: ["dev"]
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root-password
+      MYSQL_USER: demo
+      MYSQL_PASSWORD: demo-password
+      MYSQL_DATABASE: demo
+    ports: ["3306:3306"]
+    volumes:
+      - ./docker/mysql-seed.sql:/docker-entrypoint-initdb.d/seed.sql:ro
+      - mysql-data:/var/lib/mysql
+volumes:
+  app-data:
+  mysql-data:

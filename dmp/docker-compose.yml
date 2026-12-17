@@ -9,7 +9,7 @@ services:
       DM_CORS_ORIGINS: http://localhost:8080
       DM_LOG_JSON: "true"
       DM_AI_PROVIDER: ${DM_AI_PROVIDER:-ollama}
-      DM_AI_MODEL: ${DM_AI_MODEL:-qwen3-vl:2b-instruct}
+      DM_AI_MODEL: ${DM_AI_MODEL:-qwen3:1.7b}
       DM_AI_BASE_URL: ${DM_AI_BASE_URL:-http://host.docker.internal:11434}
     volumes:
       - app-data:/srv/data

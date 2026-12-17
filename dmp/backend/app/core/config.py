@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     # Optional LLM integration. Credentials are server-side only and are never returned by APIs.
     ai_provider: str = "ollama"
     ai_api_key: str = ""
-    ai_model: str = "qwen3-vl:2b-instruct"
+    ai_model: str = "qwen3:1.7b"
     ai_base_url: str = "http://localhost:11434"
     ai_temperature: float = 0.2
     ai_timeout: int = 60

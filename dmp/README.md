@@ -141,7 +141,7 @@ Configure it server-side with:
 
 ```text
 DM_AI_PROVIDER=ollama
-DM_AI_MODEL=qwen3-vl:2b-instruct
+DM_AI_MODEL=qwen3:1.7b
 DM_AI_BASE_URL=http://localhost:11434
 DM_AI_TEMPERATURE=0.2
 DM_AI_TIMEOUT=60
